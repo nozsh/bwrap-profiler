@@ -1,0 +1,4 @@
+# allow network (default is --unshare-all, which blocks it)
+# eg. usage: '-c network' on top of any profile/core
+
+--share-net

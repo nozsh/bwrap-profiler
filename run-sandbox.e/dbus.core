@@ -1,0 +1,15 @@
+# session D-Bus desktop integration: tray icons, notifications, portals, single-instance coordination, accessibility bridge.
+# WARNING: this is bigger attack surface, some session services bridge to secrets/keyring.
+# use for trusted apps, skip when testing an unknown binary.
+# ro-bind blocks socket file replacement but does NOT limit what you can do over an open connection.
+@include base
+
+```
+DBUS_MOUNTS=()
+if [ -e "/run/user/$RUN_UID/bus" ]; then
+  DBUS_MOUNTS+=(--ro-bind "/run/user/$RUN_UID/bus" "/run/user/$RUN_UID/bus")
+  DBUS_MOUNTS+=(--setenv DBUS_SESSION_BUS_ADDRESS "${DBUS_SESSION_BUS_ADDRESS:-unix:path=/run/user/$RUN_UID/bus}")
+fi
+```
+
+"${DBUS_MOUNTS[@]}"

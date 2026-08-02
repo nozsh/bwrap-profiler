@@ -1,0 +1,12 @@
+# native Wayland client avoids XWayland fallback seen with x11.core
+# socket name varies (wayland-0, wayland-1...), skip cleanly if unset/missing
+@include base
+
+```
+WAYLAND_MOUNTS=()
+if [ -n "${WAYLAND_DISPLAY:-}" ] && [ -e "/run/user/$RUN_UID/$WAYLAND_DISPLAY" ]; then
+  WAYLAND_MOUNTS+=(--bind "/run/user/$RUN_UID/$WAYLAND_DISPLAY" "/run/user/$RUN_UID/$WAYLAND_DISPLAY" --setenv WAYLAND_DISPLAY "$WAYLAND_DISPLAY")
+fi
+```
+
+"${WAYLAND_MOUNTS[@]}"

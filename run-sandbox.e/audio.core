@@ -1,0 +1,10 @@
+# audio: PipeWire / PulseAudio compat, whichever socket actually exists
+@include base
+
+```
+AUDIO_MOUNTS=()
+[ -e "/run/user/$RUN_UID/pulse" ] && AUDIO_MOUNTS+=(--bind "/run/user/$RUN_UID/pulse" "/run/user/$RUN_UID/pulse")
+[ -e "/run/user/$RUN_UID/pipewire-0" ] && AUDIO_MOUNTS+=(--bind "/run/user/$RUN_UID/pipewire-0" "/run/user/$RUN_UID/pipewire-0")
+```
+
+"${AUDIO_MOUNTS[@]}"

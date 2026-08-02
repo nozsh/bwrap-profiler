@@ -1,0 +1,5 @@
+# X11 via xwayland-satellite (niri) or plain Xorg/Xwayland
+@include base
+
+--ro-bind /tmp/.X11-unix /tmp/.X11-unix
+--setenv DISPLAY "$DISPLAY"

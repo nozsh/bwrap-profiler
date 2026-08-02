@@ -1,0 +1,7 @@
+# base system: libc, dynamic linker, ld.so.cache needed by almost any program except static binaries
+
+--ro-bind /usr /usr
+--ro-bind /bin /bin
+--ro-bind /lib /lib
+--ro-bind /lib64 /lib64
+--ro-bind /etc /etc
