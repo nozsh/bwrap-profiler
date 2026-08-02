@@ -13,7 +13,7 @@ Only dependency is `bwrap` itself (package `bubblewrap` on most distros).
 
 ## Usage
 
-```bash
+```
 run-sandbox [-r <cmd>] [-p [profile]] [-c [core]]... [-d <dir>] [-a <path>[;path...]]... [-A <path>[;path...]]...
 
 Run command (-r) required unless profile or core sets it via '@run'.
